@@ -1,15 +1,29 @@
 # GestoWeb
 
-Aplicación web que reconoce **7 gestos de la mano** con la cámara del computador y los convierte en acciones dentro de la página (pasar de imagen, pausar, marcar favoritas…). El reconocimiento ocurre en el navegador con **MediaPipe**: la imagen de la cámara nunca sale del computador; al servidor solo viaja qué gesto fue, con qué confianza y a qué hora.
+[![Licencia: MIT](https://img.shields.io/badge/Licencia-MIT-blue.svg?style=flat)](./LICENSE)
+[![Angular 20](https://img.shields.io/badge/Angular-20-DD0031.svg?style=flat)](https://angular.dev/)
+[![TypeScript](https://img.shields.io/badge/TypeScript-5.x-3178C6.svg?style=flat)](https://www.typescriptlang.org/)
+[![PostgreSQL 16](https://img.shields.io/badge/PostgreSQL-16-4169E1.svg?style=flat)](https://www.postgresql.org/)
+[![MediaPipe](https://img.shields.io/badge/MediaPipe-Vision-0097A7.svg?style=flat)](https://ai.google.dev/edge/mediapipe/solutions/vision/gesture_recognizer)
 
-Proyecto de Programación Web — Equipo: Terry, Juan, German y Neils.
-Stack: **Angular 20 · Node.js + Express · PostgreSQL 16 · TypeScript**, con **arquitectura hexagonal** (misma estructura y nomenclatura que el proyecto de clase) y principios **SOLID**.
+Aplicación web que reconoce **7 gestos de la mano** en tiempo real con la cámara del computador y los convierte en acciones dentro de la página (pasar de imagen, pausar, marcar favoritas, entre otras). El reconocimiento ocurre 100% en el navegador con **MediaPipe**: el video de la cámara nunca sale del equipo; al servidor solo viajan el gesto detectado, su confianza y la marca temporal.
+
+Construido con **Angular 20 · Node.js + Express · PostgreSQL 16 · TypeScript**, bajo **arquitectura hexagonal** y principios **SOLID**.
 
 ![Pantalla Reconocer](docs/capturas/05-reconocer-aceptado.png)
 
 ---
 
-## Puesta en marcha (10 minutos)
+## Características principales
+
+- **Reconocimiento local en tiempo real:** detecta 7 gestos con **MediaPipe** en el navegador (con soporte offline descargando el modelo local de ~8 MB).
+- **Arquitectura hexagonal y SOLID:** dominio desacoplado de frameworks con adaptadores intercambiables de persistencia (**Sequelize ORM**, **PostgreSQL directo con `pg`** y **memoria**).
+- **Modo simulado sin cámara:** permite probar el flujo completo desde `?simulado=1` con botones o teclas `1`–`7`.
+- **Cobertura de pruebas por capa:** 80 pruebas automáticas en backend (dominio, casos de uso, HTTP y contrato PostgreSQL) y 17 pruebas del núcleo en frontend.
+
+---
+
+## Puesta en marcha
 
 ### Requisitos
 - **Node.js 20 o superior** (`node -v`)
@@ -66,7 +80,7 @@ npm start                     # abre http://localhost:4200
 
 ---
 
-## Estructura
+## Estructura del proyecto
 
 ```
 gestoweb/
@@ -89,6 +103,8 @@ gestoweb/
         └── compartido/        guards, sesión, avisos, gráficos
 ```
 
+---
+
 ## Documentación
 
 | Documento | Para quién |
@@ -101,8 +117,18 @@ gestoweb/
 | [Colección de Postman](docs/GestoWeb.postman_collection.json) | Probar la API sin el frontend |
 | [SRS](docs/SRS_GestoWeb.pdf) | La especificación original |
 
+---
+
 ## Estado frente a la SRS
 
 - **22/22 requisitos funcionales** implementados (los 9 de prioridad alta, los de media y los de baja).
 - **80 pruebas automáticas en el backend (59 sin base de datos y 21 con PostgreSQL) y 17 en el frontend**. Las 76 que no necesitan base de datos pasan; las 21 con PostgreSQL se ejecutan con `npm run test:pg`.
 - Pruebas de aceptación **P-04, P-05, P-06, P-07 y P-09 aprobadas** (automáticas o en el recorrido de extremo a extremo `frontend/e2e/recorrido.mjs`). P-01, P-02, P-03, P-08 y P-10 necesitan una cámara y personas reales: el procedimiento está en [docs/pruebas.md](docs/pruebas.md).
+
+---
+
+## Licencia y autoría
+
+Distribuido bajo licencia **MIT**. Consulta el archivo [LICENSE](./LICENSE) para más detalles.
+
+Desarrollado por **Terry Cuenca** ([@tcuenca1](https://github.com/tcuenca1)) y **Juan**.
